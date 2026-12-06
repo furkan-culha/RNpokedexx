@@ -1,140 +1,154 @@
 # 📱 Pokédex
 
-**React Native** ve **TypeScript** ile yazılmış bir Pokédex mobil uygulaması. Pokémon'ları tür renkleri ve tür ikonlarıyla listeler, bölgeleri gösterir. Kullanıcılar kayıt olup giriş yapabilir ve kendi favori Pokémon listelerini oluşturabilir.
+**Pokédex**, React Native ve TypeScript kullanılarak geliştirilmiş bir Pokémon keşif uygulamasıdır. Pokémon'ları türlerine göre renklendirilmiş kartlarla görüntüleyebilir, farklı Pokémon bölgelerini keşfedebilir ve kendi favori listeni oluşturabilirsin.
+
+Uygulama; modern bir arayüz, kullanıcı kimlik doğrulama ekranları ve kişiselleştirilmiş favori sistemiyle kapsamlı bir Pokédex deneyimi sunmayı amaçlar.
+
+## 🛠️ Teknolojiler
 
 ![React Native](https://img.shields.io/badge/React_Native-0.86-61DAFB?logo=react&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
 ![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-2.x-764ABC?logo=redux&logoColor=white)
 ![React Navigation](https://img.shields.io/badge/React_Navigation-7.x-6B52AE)
-![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20Android-lightgrey)
+![Platform](https://img.shields.io/badge/Platform-iOS%20%7C%20Android-lightgrey)
 
 ---
 
 ## 📸 Ekran Görüntüleri
 
-![](./pokdex.gif)
+![Pokédex Demo](./pokdex.gif)
 
 ## ✨ Özellikler
 
-- **Onboarding:** Uygulama ilk açıldığında 3 adımlı tanıtım ekranları ("Atla" butonuyla geçilebilir)
-- **Pokémon listesi:** Pokémon'lar numara, isim, görsel ve tür bilgileriyle listelenir. Kartlar türe göre renklenir, SVG tür ikonları gösterilir
-- **Bölgeler:** Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos... bölgeleri nesil bilgisi ve başlangıç Pokémon'larıyla birlikte listelenir
-- **Kimlik doğrulama:** Kayıt ol, giriş yap ve şifremi unuttum ekranları (e-mail formatı ve şifre uzunluğu kontrolü yapılır)
-- **Favoriler:** Giriş yapan her kullanıcının kendine ait favori listesi vardır. Kalp ikonuna basarak Pokémon ekleyip çıkarabilirsin
-- **Profil:** Giriş yapan kullanıcının bilgileri gösterilir, çıkış yapılabilir
-- **Alt sekme menüsü:** Pokémonlar, Bölgeler, Favoriler ve Hesabım sekmeleri; her sekmenin aktif/pasif ikonu var
+- **Onboarding:** Uygulamayı ilk açan kullanıcılar için 3 adımlı tanıtım ekranları. İstenildiğinde atlanabilir.
+- **Pokémon Listesi:** Pokémon'ları numara, isim, görsel ve tür bilgileriyle görüntüleme.
+- **Tür Bazlı Tasarım:** Pokémon kartları türlerine özel renklerle tasarlanır ve SVG tür ikonlarıyla desteklenir.
+- **Bölgeler:** Kanto, Johto, Hoenn, Sinnoh, Unova ve Kalos gibi Pokémon bölgelerini nesil bilgileri ve başlangıç Pokémon'larıyla keşfetme.
+- **Kullanıcı Kimlik Doğrulama:** Kayıt olma, giriş yapma ve şifremi unuttum ekranları.
+- **Favoriler:** Kullanıcıya özel favori Pokémon listesi oluşturma ve düzenleme.
+- **Profil:** Kullanıcı bilgilerini görüntüleme ve oturumu kapatma.
+- **Alt Navigasyon:** Pokémonlar, Bölgeler, Favoriler ve Hesabım sekmeleri arasında kolayca geçiş yapma.
 
-## 🛠️ Kullanılan Teknolojiler
+## 🧰 Kullanılan Teknolojiler
 
 | Alan | Teknoloji |
-| --- | --- |
-| Framework | React Native 0.86 (React 19) |
-| Dil | TypeScript |
-| State yönetimi | Redux Toolkit + React Redux |
-| Navigasyon | React Navigation (Native Stack + Bottom Tabs) |
-| İkonlar | iconsax-react-nativejs, react-native-svg |
-| Test / Kod kalitesi | Jest, ESLint, Prettier |
+|---|---|
+| Framework | React Native 0.86 |
+| UI Library | React 19 |
+| Programlama Dili | TypeScript 5.8 |
+| State Yönetimi | Redux Toolkit + React Redux |
+| Navigasyon | React Navigation 7 |
+| İkonlar | iconsax-react-nativejs |
+| SVG Desteği | react-native-svg |
+| Test | Jest |
+| Kod Kalitesi | ESLint + Prettier |
 
 ## 📂 Proje Yapısı
 
-```
+```text
 pokedex/
-├── App.tsx                  # Redux Provider + NavigationContainer
-├── index.js                 # Uygulamanın giriş noktası
-├── android/                 # Android native projesi
-├── ios/                     # iOS native projesi
+├── App.tsx
+├── index.js
+├── android/
+├── ios/
 └── src/
     ├── assets/              # Pokémon görselleri ve sekme ikonları
     ├── components/
-    │   ├── navigaton/       # Sekme menüsü ikonları
-    │   ├── pokedex/         # Pokémon kartı (PokedexItem)
-    │   ├── regions/         # Bölge kartı (RegionCard)
-    │   └── ui/              # Button, Input, Swipe gibi ortak bileşenler
-    ├── models/              # TypeScript tipleri (data + ui props)
-    ├── navigaiton/          # Root stack ve tab navigator
+    │   ├── navigaton/       # Navigasyon ikonları
+    │   ├── pokedex/         # Pokémon kartları
+    │   ├── regions/         # Bölge kartları
+    │   └── ui/              # Ortak arayüz bileşenleri
+    ├── models/              # TypeScript tip tanımlamaları
+    ├── navigaiton/          # Stack ve Tab navigasyonları
     ├── redux/
-    │   ├── slices/          # authSlice, favoritesSlice
-    │   ├── hooks.ts         # Tipli useAppDispatch / useAppSelector
+    │   ├── slices/          # Auth ve Favorites slice'ları
+    │   ├── hooks.ts         # Tipli Redux hook'ları
     │   └── store.ts         # Redux store
     ├── screens/
-    │   ├── auth/            # Giriş, Kayıt, Şifremi Unuttum
+    │   ├── auth/            # Giriş, kayıt ve şifre sıfırlama
     │   ├── onBoarding/      # Tanıtım ekranları
     │   ├── pokedex/         # Pokémon listesi
-    │   ├── regions/         # Bölgeler
+    │   ├── regions/         # Bölge ekranları
     │   ├── favorites/       # Favoriler
-    │   └── profile/         # Hesabım
-    ├── store/               # Statik veriler (Pokémon listesi, bölgeler, tür ikonları, görsel eşleştirmeleri)
+    │   └── profile/         # Profil ekranı
+    ├── store/               # Statik Pokémon ve bölge verileri
     ├── styles/              # Ortak stiller
-    ├── theme/               # Renk paleti (Pokémon tür renkleri)
-    └── utils/               # Route isimleri
+    ├── theme/               # Renk paleti ve tür renkleri
+    └── utils/               # Yardımcı fonksiyonlar
 ```
 
 ## 🚀 Kurulum ve Çalıştırma
 
 ### Gereksinimler
 
-- [Node.js](https://nodejs.org/) **>= 22.11.0**
-- React Native ortam kurulumu: [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment)
-- iOS için: Xcode, Ruby ve CocoaPods (sadece macOS)
-- Android için: Android Studio ve Android SDK
+- [Node.js](https://nodejs.org/) >= 22.11.0
+- [React Native Environment Setup](https://reactnative.dev/docs/set-up-your-environment)
+- **Android:** Android Studio ve Android SDK
+- **iOS:** Xcode, Ruby ve CocoaPods (macOS gereklidir)
 
 ### 1. Projeyi klonla
 
-```sh
-git clone https://github.com/<kullanici-adin>/pokedex.git
-cd pokedex
+```bash
+git clone https://github.com/furkan-culha/RNpokedexx.git
+cd RNpokedexx
 ```
 
 ### 2. Bağımlılıkları yükle
 
-```sh
+```bash
 npm install
 ```
 
-### 3. iOS bağımlılıklarını yükle (sadece iOS için)
+### 3. iOS bağımlılıklarını yükle
 
-```sh
+*Sadece iOS için gereklidir.*
+
+```bash
 bundle install
 cd ios && bundle exec pod install && cd ..
 ```
 
-### 4. Metro'yu başlat
+### 4. Metro Bundler'ı başlat
 
-```sh
+```bash
 npm start
 ```
 
 ### 5. Uygulamayı çalıştır
 
-Yeni bir terminal açıp:
+Yeni bir terminal açarak platformuna uygun komutu çalıştır:
 
-```sh
-# iOS
-npm run ios
+**Android:**
 
-# Android
+```bash
 npm run android
 ```
 
-## 📜 Script'ler
+**iOS:**
+
+```bash
+npm run ios
+```
+
+## 📜 Kullanılabilir Komutlar
 
 | Komut | Açıklama |
-| --- | --- |
-| `npm start` | Metro bundler'ı başlatır |
-| `npm run ios` | Uygulamayı iOS simülatöründe çalıştırır |
-| `npm run android` | Uygulamayı Android emülatöründe/cihazda çalıştırır |
-| `npm run lint` | ESLint ile kodu kontrol eder |
-| `npm test` | Jest testlerini çalıştırır |
+|---|---|
+| `npm start` | Metro Bundler'ı başlatır. |
+| `npm run android` | Android emülatöründe veya cihazda çalıştırır. |
+| `npm run ios` | iOS simülatöründe çalıştırır. |
+| `npm run lint` | ESLint ile kod kalitesini kontrol eder. |
+| `npm test` | Jest testlerini çalıştırır. |
 
-## 📝 Notlar
+## 📝 Teknik Notlar
 
-- Pokémon ve bölge verileri statiktir, `src/store/` altındaki dosyalardan gelir; herhangi bir API kullanılmaz.
-- Kullanıcı ve favori bilgileri sadece Redux store'da (bellekte) tutulur. Uygulama kapatılınca bu bilgiler silinir.
-- Pokémon tür ikonları [duiker101/pokemon-type-svg-icons](https://github.com/duiker101/pokemon-type-svg-icons) reposundan alınmıştır.
-
-
-
+- **Veri Kaynağı:** Pokémon ve bölge verileri statik olarak `src/store/` dizininde tutulur. Herhangi bir API bağlantısı kullanılmaz.
+- **Veri Saklama:** Kullanıcı ve favori bilgileri Redux store içerisinde bellekte tutulur. Kalıcı depolama henüz uygulanmamıştır; uygulama kapatıldığında veriler sıfırlanır.
+- **Tür İkonları:** Pokémon türlerine ait SVG ikonları [duiker101/pokemon-type-svg-icons](https://github.com/duiker101/pokemon-type-svg-icons) reposundan alınmıştır.
 
 ## ⚖️ Yasal Uyarı
 
-Bu proje eğitim amaçlı yapılmıştır. Pokémon ve Pokémon karakter isimleri Nintendo, Game Freak ve The Pokémon Company'nin ticari markalarıdır.
+Bu proje tamamen eğitim ve kişisel geliştirme amacıyla oluşturulmuştur.
+
+Pokémon adı, karakterleri, görselleri ve ilgili tüm marka hakları Nintendo, Game Freak ve The Pokémon Company'ye aittir. Bu proje söz konusu şirketlerle bağlantılı, onlar tarafından desteklenen veya resmî bir Pokémon ürünü değildir.
